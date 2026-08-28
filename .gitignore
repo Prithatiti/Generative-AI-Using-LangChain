@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Local environment variables and API credentials
 .env
 
@@ -10,3 +11,10 @@ __pycache__/
 
 # Jupyter Notebook temporary checkpoints
 .ipynb_checkpoints/
+=======
+.env
+lang_env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+>>>>>>> 053c2cfab75f2c750de27ff8621393f1f28d4450

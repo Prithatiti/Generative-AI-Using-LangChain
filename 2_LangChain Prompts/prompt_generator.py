@@ -18,4 +18,8 @@ Ensure the summary is clear, accurate, and aligned with the provided style and l
     validate_template=True,
 )
 
+<<<<<<< HEAD
 template.save("template.json")
+=======
+template.save("template.json")
+>>>>>>> 053c2cfab75f2c750de27ff8621393f1f28d4450

@@ -39,4 +39,8 @@ S-Pen support is unique and useful
 Review by Nitish Singh
 """)
 
+<<<<<<< HEAD
 print(result["name"])
+=======
+print(result["name"])
+>>>>>>> 053c2cfab75f2c750de27ff8621393f1f28d4450

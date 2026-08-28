@@ -15,4 +15,8 @@ result = model.invoke(messages)
 
 messages.append(AIMessage(content=result.content))
 
+<<<<<<< HEAD
 print(messages)
+=======
+print(messages)
+>>>>>>> 053c2cfab75f2c750de27ff8621393f1f28d4450

@@ -26,4 +26,8 @@ index, score = sorted(list(enumerate(iterable=scores)), key=lambda x: x[1])[-1]
 
 print(query)
 print(documents[index])
+<<<<<<< HEAD
 print("similarity score is:", score)
+=======
+print("similarity score is:", score)
+>>>>>>> 053c2cfab75f2c750de27ff8621393f1f28d4450
