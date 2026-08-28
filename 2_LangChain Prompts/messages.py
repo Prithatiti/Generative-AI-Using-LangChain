@@ -1,6 +1,6 @@
-from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
-from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+from langchain_openai import ChatOpenAI
 
 load_dotenv()
 
@@ -15,8 +15,4 @@ result = model.invoke(messages)
 
 messages.append(AIMessage(content=result.content))
 
-<<<<<<< HEAD
 print(messages)
-=======
-print(messages)
->>>>>>> 053c2cfab75f2c750de27ff8621393f1f28d4450

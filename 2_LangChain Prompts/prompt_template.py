@@ -17,8 +17,4 @@ prompt = template2.invoke({"name": "nitish"})
 
 result = model.invoke(prompt)
 
-<<<<<<< HEAD
 print(result.content)
-=======
-print(result.content)
->>>>>>> 053c2cfab75f2c750de27ff8621393f1f28d4450

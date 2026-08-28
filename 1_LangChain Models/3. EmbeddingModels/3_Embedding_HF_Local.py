@@ -10,8 +10,4 @@ documents = [
 
 vector = embedding.embed_documents(texts=documents)
 
-<<<<<<< HEAD
 print(str(object=vector))
-=======
-print(str(object=vector))
->>>>>>> 053c2cfab75f2c750de27ff8621393f1f28d4450

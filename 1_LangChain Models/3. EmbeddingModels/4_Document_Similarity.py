@@ -1,7 +1,6 @@
-from langchain_openai import OpenAIEmbeddings
 from dotenv import load_dotenv
+from langchain_openai import OpenAIEmbeddings
 from sklearn.metrics.pairwise import cosine_similarity
-import numpy as np
 
 load_dotenv()
 
@@ -22,12 +21,8 @@ query_embedding = embedding.embed_query(text=query)
 
 scores = cosine_similarity([query_embedding], doc_embeddings)[0]
 
-index, score = sorted(list(enumerate(iterable=scores)), key=lambda x: x[1])[-1]
+index, score = max(enumerate(scores), key=lambda item: item[1])
 
 print(query)
 print(documents[index])
-<<<<<<< HEAD
 print("similarity score is:", score)
-=======
-print("similarity score is:", score)
->>>>>>> 053c2cfab75f2c750de27ff8621393f1f28d4450

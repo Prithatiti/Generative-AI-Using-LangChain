@@ -1,7 +1,7 @@
-from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
+from langchain_core.prompts import load_prompt
+from langchain_openai import ChatOpenAI
 import streamlit as st
-from langchain_core.prompts import PromptTemplate, load_prompt
 
 load_dotenv()
 model = ChatOpenAI()
@@ -44,8 +44,4 @@ if st.button(label="Summarize"):
             "length_input": length_input,
         }
     )
-<<<<<<< HEAD
     st.write(result.content)
-=======
-    st.write(result.content)
->>>>>>> 053c2cfab75f2c750de27ff8621393f1f28d4450
