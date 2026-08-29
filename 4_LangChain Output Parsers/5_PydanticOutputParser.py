@@ -7,7 +7,10 @@ from pydantic import BaseModel, Field
 load_dotenv()
 
 # Define the model
-llm = HuggingFaceEndpoint(repo_id="google/gemma-2-2b-it", task="text-generation")
+llm = HuggingFaceEndpoint(
+    repo_id="google/gemma-2-2b-it",
+    task="text-generation"
+)
 
 model = ChatHuggingFace(llm=llm)
 
@@ -26,8 +29,11 @@ template = PromptTemplate(
     partial_variables={"format_instruction": parser.get_format_instructions()},
 )
 
+prompt = template.invoke(input={"place": "Sri Lankan"})
+# print(prompt)
+
 chain = template | model | parser
 
-final_result = chain.invoke({"place": "sri lankan"})
+final_result = chain.invoke(input={"place": "Sri Lankan"})
 
 print(final_result)

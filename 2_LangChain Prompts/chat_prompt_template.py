@@ -8,7 +8,7 @@ chat_template = ChatPromptTemplate(
 )
 
 prompt = chat_template.invoke(
-      {
+      input={
             "domain": "cricket", 
             "topic": "Dusra"
       }
