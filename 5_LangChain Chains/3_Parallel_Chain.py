@@ -58,7 +58,7 @@ text = """
       The support vector machines in scikit-learn support both dense (numpy.ndarray and convertible to that by numpy.asarray) and sparse (any scipy.sparse) sample vectors as input. However, to use an SVM to make predictions for sparse data, it must have been fit on such data. For optimal performance, use C-ordered numpy.ndarray (dense) or scipy.sparse.csr_matrix (sparse) with dtype=float64.
 """
 
-result = chain.invoke(input = {"text": text})
+result = chain.invoke(input={"text": text})
 
 print(result)
 
