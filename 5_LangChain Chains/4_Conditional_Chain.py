@@ -1,3 +1,4 @@
+from transformers.data.metrics.squad_metrics import get_final_text
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
@@ -10,7 +11,6 @@ from typing import Literal
 load_dotenv()
 
 model = ChatOpenAI()
-
 parser = StrOutputParser()
 
 
@@ -28,7 +28,13 @@ prompt1 = PromptTemplate(
     partial_variables={"format_instruction": parser2.get_format_instructions()},
 )
 
+# initial_classifier_chain = prompt1 | model | parser
+# print(initial_classifier_chain.invoke({'feedback':'This is a terrible smartphone.'}))
+
+
 classifier_chain = prompt1 | model | parser2
+# print(classifier_chain.invoke({'feedback':'This is a terrible smartphone.'}))
+
 
 prompt2 = PromptTemplate(
     template="Write an appropriate response to this positive feedback \n {feedback}",
@@ -43,11 +49,11 @@ prompt3 = PromptTemplate(
 branch_chain = RunnableBranch(
     (lambda x: x.sentiment == "positive", prompt2 | model | parser),
     (lambda x: x.sentiment == "negative", prompt3 | model | parser),
-    RunnableLambda(lambda x: "could not find sentiment"),
+    RunnableLambda(func=lambda x: "could not find sentiment"),
 )
 
-chain = classifier_chain | branch_chain
+final_chain = classifier_chain | branch_chain
 
-print(chain.invoke({"feedback": "This is a beautiful phone"}))
+print(final_chain.invoke(input={"feedback": "This is a beautiful phone"}))
 
-chain.get_graph().print_ascii()
+final_chain.get_graph().print_ascii()
