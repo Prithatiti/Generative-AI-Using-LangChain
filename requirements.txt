@@ -32,3 +32,4 @@ faiss-cpu
 streamlit
 pydantic
 pydantic[email]
+ipykernal
