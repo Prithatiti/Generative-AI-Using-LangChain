@@ -2,12 +2,12 @@ import os
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import PromptTemplate
 
-# Initialize the LLM
-llm = ChatOpenAI(model="gpt-5-nano", temperature=0.7)
+# Initialize the LLM with gpt-4-mini model (correct model name)
+llm = ChatOpenAI(model="gpt-4-mini", temperature=0.7)
 
 # Create a Prompt Template
 prompt = PromptTemplate.from_template(
-      template="Suggest a catchy blog title about {topic}."
+    template="Suggest a catchy blog title about {topic}."
 )
 
 # Define the input

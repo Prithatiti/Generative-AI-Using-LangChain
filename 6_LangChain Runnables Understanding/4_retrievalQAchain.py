@@ -1,6 +1,6 @@
 from dotenv import load_dotenv
-from langchain_classic.chains import create_retrieval_chain
-from langchain_classic.chains.combine_documents import create_stuff_documents_chain
+from langchain.chains import create_retrieval_chain
+from langchain.chains.combine_documents import create_stuff_documents_chain
 from langchain_community.document_loaders import TextLoader
 from langchain_community.vectorstores import FAISS
 from langchain_core.prompts import ChatPromptTemplate
@@ -51,7 +51,7 @@ retriever = vectorstore.as_retriever()
 # 5. Initialize the LLM
 # --------------------------------------------------
 
-llm = ChatOpenAI(model="gpt-4.1-mini", temperature=0.7)
+llm = ChatOpenAI(model="gpt-4-mini", temperature=0.7)
 
 
 # --------------------------------------------------
