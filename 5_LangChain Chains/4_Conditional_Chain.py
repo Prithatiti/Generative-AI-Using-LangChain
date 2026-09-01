@@ -79,6 +79,10 @@ final_chain.get_graph().print_ascii()
 
 final_chain = classifier_chain | branch_chain
 
+# Test with negative feedback
+print(final_chain.invoke(input={"feedback": "This is a terrible phone"}))
+# Test with positive feedback
 print(final_chain.invoke(input={"feedback": "This is a beautiful phone"}))
 
+# Print ASCII representation of the chain structure
 final_chain.get_graph().print_ascii()
